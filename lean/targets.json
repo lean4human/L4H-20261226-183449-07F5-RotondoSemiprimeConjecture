@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "b786e665ae6b60f8a65d849449191e169f6d4fc87152dd217b10306e1aa7f632",
-      "source": {
-        "revision": "08e90d197b4dde7b2f6fb974117ab56cd896f751",
-        "path": "README.md",
-        "sha256": "cb343eeb721ac128cc0523012ec4e44e5d6908e8ce8391a0e38dd656af4cf94e",
-        "authors": [
-          "Davide Rotondo"
-        ],
-        "locator": "Michal Paulovic, OEIS A398436, revision sixty, lines five to eight, the selection rule and Davide Rotondo’s conjecture in the second signed comment.",
-        "prior_credit": "Davide Rotondo posed this conjecture on December 1, 2026 for Michal Paulovic’s OEIS A398436. Martin Fuller and Jeff Sponaugle discussed a conditional bound in SeqFan. Sponaugle reported finite computations."
-      },
       "reading": {
         "en": {
           "statement": "Is every term selected by Paulovic’s increasing composite rule a semiprime? In other words, whenever step $n$ is reached and a choice is made, must $a(n)=pq$ for primes $p,q$ that need not be distinct?",
@@ -35,7 +23,43 @@
           "title": "保洛维奇的规则选出的合数一定是半素数吗",
           "value": "判断所有被选出的项是否都符合条件。只要找到一段按规则产生的数列，其中一项按重数计至少有三个素因子，就能否定猜想。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The first term is included. Equal prime factors are permitted. Only positions reached by the rule are considered, with no numerical cutoff or assumption about infinite continuation.",
+        "correspondence": {
+          "conclusion": "The final entry of every nonempty valid finite prefix is a product of two primes.",
+          "correspondence": "The prefix through index i includes the choice at i. The condition uses no later entry. The arbitrary values of the function after that position have no effect. Quantifying over all such prefixes covers exactly the generated terms.",
+          "definitions": "The entries and indices are natural numbers. Index i in the declaration stands for position i plus one in the source. List.range i lists exactly the earlier indices. The product of no entries is one. Eligibility requires a composite greater than one, a strict increase over every previous term and a prime sum. The prefix condition requires eligibility and minimality at each step before its length.",
+          "hypotheses": "At step $n\\ge1$, write $P=\\prod_{1\\le j<n}a(j)$ with empty product $1$. Among composite integers $c>1$ that exceed every earlier term and make $P+c$ prime, choose the least as $a(n)$. Stop if no choice exists. A semiprime is a product of two primes, which may be equal.",
+          "reviewer": "site-review-QMFo-Yz5YTr_blS1ZtJ1VAZIpXwsNKEmk02g0qtlle0",
+          "scope": "The first term is included. Equal prime factors are permitted. Only positions reached by the rule are considered, with no numerical cutoff or assumption about infinite continuation.",
+          "source_statement": "Is every term selected by Paulovic’s increasing composite rule a semiprime? In other words, whenever step $n$ is reached and a choice is made, must $a(n)=pq$ for primes $p,q$ that need not be distinct?"
+        },
+        "dependencies": "Natural numbers, order, finite lists, products, divisibility, addition and primality.",
+        "domains": "The entries and indices are natural numbers. Index i in the declaration stands for position i plus one in the source. List.range i lists exactly the earlier indices. The product of no entries is one. Eligibility requires a composite greater than one, a strict increase over every previous term and a prime sum. The prefix condition requires eligibility and minimality at each step before its length.",
+        "evidence": {
+          "audit_sha256": "fb8a94530ab8aed7d3179ced4464f57fc74ad20badcceacaac28d57667de1604",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f7a9012a1c213882fdd644b49d5a029c348af4744ab1ae94ad46971498735e0c"
+        },
+        "nonvacuity": "The choice four gives a prefix of length one with equal prime factors. Any failure at a later generated term is witnessed by the finite prefix ending there.",
+        "preparer": "site-publication-08e90d197b4dde7b2f6fb974117ab56cd896f751",
+        "reviewer": "site-review-QMFo-Yz5YTr_blS1ZtJ1VAZIpXwsNKEmk02g0qtlle0",
+        "source_sha256": "cb343eeb721ac128cc0523012ec4e44e5d6908e8ce8391a0e38dd656af4cf94e",
+        "target_digest": "b786e665ae6b60f8a65d849449191e169f6d4fc87152dd217b10306e1aa7f632"
+      },
+      "source": {
+        "authors": [
+          "Davide Rotondo"
+        ],
+        "locator": "Michal Paulovic, OEIS A398436, revision sixty, lines five to eight, the selection rule and Davide Rotondo’s conjecture in the second signed comment.",
+        "path": "README.md",
+        "prior_credit": "Davide Rotondo posed this conjecture on December 1, 2026 for Michal Paulovic’s OEIS A398436. Martin Fuller and Jeff Sponaugle discussed a conditional bound in SeqFan. Sponaugle reported finite computations.",
+        "revision": "08e90d197b4dde7b2f6fb974117ab56cd896f751",
+        "sha256": "cb343eeb721ac128cc0523012ec4e44e5d6908e8ce8391a0e38dd656af4cf94e"
+      },
+      "state": "ready",
+      "target_digest": "b786e665ae6b60f8a65d849449191e169f6d4fc87152dd217b10306e1aa7f632"
     }
   }
 }

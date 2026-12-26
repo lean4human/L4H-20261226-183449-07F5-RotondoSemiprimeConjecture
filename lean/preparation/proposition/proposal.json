@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "composite number",
+      "id": "composite",
+      "lean_fragment": "1 < c ∧ ¬ c.Prime",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "greater than all previous terms",
+      "id": "greater",
+      "lean_fragment": "∀ j : ℕ, j < i → a j < c",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "product of the previous terms plus c is prime",
+      "id": "sum",
+      "lean_fragment": "(((List.range i).map a).prod + c).Prime",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "smallest",
+      "id": "least",
+      "lean_fragment": "∀ c : ℕ, paulovicEligible a i c → a i ≤ c",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n) is always",
+      "id": "always",
+      "lean_fragment": "∀ (a : ℕ → ℕ) (i : ℕ), paulovicPrefix a (i + 1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "semiprime",
+      "id": "semiprime",
+      "lean_fragment": "∃ p q : ℕ, p.Prime ∧ q.Prime ∧ a i = p * q",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-08e90d197b4dde7b2f6fb974117ab56cd896f751",
+  "reading": {
+    "en": {
+      "contribution": "Decide the question for every term that is selected. A finite run with a term having at least three prime factors counted with multiplicity would settle it negatively.",
+      "credit": "Davide Rotondo posed this conjecture on December 1, 2026 for Michal Paulovic’s OEIS A398436. Martin Fuller and Jeff Sponaugle discussed a conditional bound in SeqFan. Sponaugle reported finite computations.",
+      "motivation": "The rule tests a sum for primality. Why might that force the composite being added to have just two prime factors, counting repetitions?",
+      "statement": "Is every term selected by Paulovic’s increasing composite rule a semiprime? In other words, whenever step $n$ is reached and a choice is made, must $a(n)=pq$ for primes $p,q$ that need not be distinct?",
+      "title": "Does Paulovic’s rule always select a semiprime?"
+    },
+    "zh": {
+      "contribution": "判断所有被选出的项是否都符合条件。只要找到一段按规则产生的数列，其中一项按重数计至少有三个素因子，就能否定猜想。",
+      "credit": "Davide Rotondo 于 2026 年 12 月 1 日对 Michal Paulovic 的 OEIS A398436 提出这个猜想。Martin Fuller 和 Jeff Sponaugle 在 SeqFan 讨论了一个带条件的界。Sponaugle 还报告了有限范围的计算。",
+      "motivation": "规则只要求一个和是素数。为什么加进去的合数可能总是恰有两个素因子，重复的按重数计？",
+      "statement": "按保洛维奇的递增合数规则选出的每一项都是半素数吗？也就是说，每当第 $n$ 步选出了 $a(n)$，是否总有素数 $p,q$ 使 $a(n)=pq$，其中允许 $p=q$？",
+      "title": "保洛维奇的规则选出的合数一定是半素数吗"
+    }
+  },
+  "repository": "lean4human/L4H-20261226-183449-07F5-RotondoSemiprimeConjecture",
+  "review_scope": {
+    "boundary_cases": "The first term is included. Equal prime factors are permitted. Only positions reached by the rule are considered, with no numerical cutoff or assumption about infinite continuation.",
+    "correspondence": {
+      "conclusion": "The final entry of every nonempty valid finite prefix is a product of two primes.",
+      "correspondence": "The prefix through index i includes the choice at i. The condition uses no later entry. The arbitrary values of the function after that position have no effect. Quantifying over all such prefixes covers exactly the generated terms.",
+      "definitions": "The entries and indices are natural numbers. Index i in the declaration stands for position i plus one in the source. List.range i lists exactly the earlier indices. The product of no entries is one. Eligibility requires a composite greater than one, a strict increase over every previous term and a prime sum. The prefix condition requires eligibility and minimality at each step before its length.",
+      "hypotheses": "At step $n\\ge1$, write $P=\\prod_{1\\le j<n}a(j)$ with empty product $1$. Among composite integers $c>1$ that exceed every earlier term and make $P+c$ prime, choose the least as $a(n)$. Stop if no choice exists. A semiprime is a product of two primes, which may be equal.",
+      "reviewer": "site-review-QMFo-Yz5YTr_blS1ZtJ1VAZIpXwsNKEmk02g0qtlle0",
+      "scope": "The first term is included. Equal prime factors are permitted. Only positions reached by the rule are considered, with no numerical cutoff or assumption about infinite continuation.",
+      "source_statement": "Is every term selected by Paulovic’s increasing composite rule a semiprime? In other words, whenever step $n$ is reached and a choice is made, must $a(n)=pq$ for primes $p,q$ that need not be distinct?"
+    },
+    "dependencies": "Natural numbers, order, finite lists, products, divisibility, addition and primality.",
+    "domains": "The entries and indices are natural numbers. Index i in the declaration stands for position i plus one in the source. List.range i lists exactly the earlier indices. The product of no entries is one. Eligibility requires a composite greater than one, a strict increase over every previous term and a prime sum. The prefix condition requires eligibility and minimality at each step before its length.",
+    "nonvacuity": "The choice four gives a prefix of length one with equal prime factors. Any failure at a later generated term is witnessed by the finite prefix ending there.",
+    "preparer": "site-publication-08e90d197b4dde7b2f6fb974117ab56cd896f751",
+    "reviewer": "site-review-QMFo-Yz5YTr_blS1ZtJ1VAZIpXwsNKEmk02g0qtlle0",
+    "source_sha256": "cb343eeb721ac128cc0523012ec4e44e5d6908e8ce8391a0e38dd656af4cf94e",
+    "target_digest": "b786e665ae6b60f8a65d849449191e169f6d4fc87152dd217b10306e1aa7f632"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Davide Rotondo"
+    ],
+    "locator": "Michal Paulovic, OEIS A398436, revision sixty, lines five to eight, the selection rule and Davide Rotondo’s conjecture in the second signed comment.",
+    "path": "README.md",
+    "prior_credit": "Davide Rotondo posed this conjecture on December 1, 2026 for Michal Paulovic’s OEIS A398436. Martin Fuller and Jeff Sponaugle discussed a conditional bound in SeqFan. Sponaugle reported finite computations.",
+    "revision": "08e90d197b4dde7b2f6fb974117ab56cd896f751",
+    "sha256": "cb343eeb721ac128cc0523012ec4e44e5d6908e8ce8391a0e38dd656af4cf94e"
+  },
+  "source_digest": "cb343eeb721ac128cc0523012ec4e44e5d6908e8ce8391a0e38dd656af4cf94e",
+  "sources": {
+    "README.md": {
+      "sha256": "cb343eeb721ac128cc0523012ec4e44e5d6908e8ce8391a0e38dd656af4cf94e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Prime.Defs\n\ndef paulovicEligible (a : ℕ → ℕ) (i c : ℕ) : Prop :=\n  1 < c ∧ ¬ c.Prime ∧ (∀ j : ℕ, j < i → a j < c) ∧\n    (((List.range i).map a).prod + c).Prime\n\ndef paulovicPrefix (a : ℕ → ℕ) (length : ℕ) : Prop :=\n  ∀ i : ℕ, i < length →\n    paulovicEligible a i (a i) ∧\n    ∀ c : ℕ, paulovicEligible a i c → a i ≤ c\n\ndef wishpool_target_prop : Prop :=\n  ∀ (a : ℕ → ℕ) (i : ℕ), paulovicPrefix a (i + 1) →\n    ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ a i = p * q\n",
+    "state": "preparing",
+    "target_digest": "b786e665ae6b60f8a65d849449191e169f6d4fc87152dd217b10306e1aa7f632"
+  },
+  "target_id": "proposition"
+}
