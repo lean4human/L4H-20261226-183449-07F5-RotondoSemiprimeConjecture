@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "One is excluded even though one is nonprime.",
+      "clause": "composite",
+      "conclusion": "Both parts together exclude units, zero and primes.",
+      "definitions": "A composite is a natural above one which fails primality.",
+      "dependencies": "The natural prime definition uses irreducibility, equivalent here to primality.",
+      "hypotheses": "The lower bound is imposed even for an empty history.",
+      "nonvacuity": "Four passes the two tests and two fails the second.",
+      "quantifiers": "Each candidate is a natural number tested at a fixed index.",
+      "scope_and_credit": "Paulovic specifies a composite in line five for each step.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index zero there are no comparisons. Equality fails later.",
+      "clause": "greater",
+      "conclusion": "The candidate exceeds each previous value strictly.",
+      "definitions": "The earlier values are obtained from the same sequence function.",
+      "dependencies": "The earlier entry at position six supplies the largest prior value by induction.",
+      "hypotheses": "The comparison applies to the candidate before testing the sum.",
+      "nonvacuity": "At position seven, 871 exceeds 713 while 169 does not.",
+      "quantifiers": "All natural indices strictly below the current index are compared.",
+      "scope_and_credit": "The strict increase in Paulovic’s rule separates it from the earlier puzzle.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The range of zero gives one as the multiplicative identity.",
+      "clause": "sum",
+      "conclusion": "Primality tests the resulting natural sum, including at the first choice.",
+      "definitions": "The product of the mapped initial range uses one copy of each previous entry.",
+      "dependencies": "The product follows the list of indices below the current one.",
+      "hypotheses": "The candidate is added after taking the entire product.",
+      "nonvacuity": "At the third position the product is 36 and the sum is 61.",
+      "quantifiers": "The sum condition applies to every candidate in the minimum test.",
+      "scope_and_credit": "The prime sum is Paulovic’s criterion on line five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A tie can only be the same number. An empty set permits no step.",
+      "clause": "least",
+      "conclusion": "The chosen entry is a lower bound attained within the eligible set.",
+      "definitions": "Eligibility includes the composite, order and prime sum tests.",
+      "dependencies": "The premise uses the complete eligibility definition without a numerical cap.",
+      "hypotheses": "The chosen entry is itself eligible and every eligible alternative is compared.",
+      "nonvacuity": "The first minimum is four because smaller naturals fail compositeness.",
+      "quantifiers": "All natural candidates are considered at each index in the prefix.",
+      "scope_and_credit": "The word smallest in line five requires this comparison at every choice.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index zero is included and a failed next step generates no entry.",
+      "clause": "always",
+      "conclusion": "Each reached final entry must satisfy the semiprime condition.",
+      "definitions": "The prefix of length one more than the index contains the choice at that index.",
+      "dependencies": "The minimum is unique at each step, so valid prefixes agree where they overlap.",
+      "hypotheses": "All steps through the selected one obey the greedy rule.",
+      "nonvacuity": "The initial choice four gives a valid prefix of length one.",
+      "quantifiers": "The statement ranges over every natural index and every sequence function.",
+      "scope_and_credit": "Rotondo asks about every term in line eight without an upper cutoff.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal factors are permitted as in the opening SeqFan message.",
+      "clause": "semiprime",
+      "conclusion": "The product equality gives exactly two prime factors with multiplicity.",
+      "definitions": "A semiprime is the product of those two primes counting repetitions.",
+      "dependencies": "Unique factorization identifies this product form with the multiplicity count.",
+      "hypotheses": "Both witnesses must be prime and multiply to the actual chosen composite.",
+      "nonvacuity": "Four has witnesses two and two, while 77 has seven and eleven.",
+      "quantifiers": "For each valid final entry there must exist two natural prime witnesses.",
+      "scope_and_credit": "Rotondo explicitly includes prime squares in his December first question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f7a9012a1c213882fdd644b49d5a029c348af4744ab1ae94ad46971498735e0c",
+  "repository": "lean4human/L4H-20261226-183449-07F5-RotondoSemiprimeConjecture",
+  "reviewer_operation": "site-review-QMFo-Yz5YTr_blS1ZtJ1VAZIpXwsNKEmk02g0qtlle0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Any generated term has a finite valid prefix ending there, which can be extended arbitrarily as a function. Conversely the minimum criterion forces each such prefix to agree with the generated choices by induction. The conclusion includes repeated prime factors and covers all reached indices.",
+  "source_digest": "cb343eeb721ac128cc0523012ec4e44e5d6908e8ce8391a0e38dd656af4cf94e",
+  "target_id": "proposition"
+}
