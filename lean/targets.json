@@ -9,5 +9,33 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261226-183449-07F5-RotondoSemiprimeConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "b786e665ae6b60f8a65d849449191e169f6d4fc87152dd217b10306e1aa7f632",
+      "source": {
+        "revision": "08e90d197b4dde7b2f6fb974117ab56cd896f751",
+        "path": "README.md",
+        "sha256": "cb343eeb721ac128cc0523012ec4e44e5d6908e8ce8391a0e38dd656af4cf94e",
+        "authors": [
+          "Davide Rotondo"
+        ],
+        "locator": "Michal Paulovic, OEIS A398436, revision sixty, lines five to eight, the selection rule and Davide Rotondo’s conjecture in the second signed comment.",
+        "prior_credit": "Davide Rotondo posed this conjecture on December 1, 2026 for Michal Paulovic’s OEIS A398436. Martin Fuller and Jeff Sponaugle discussed a conditional bound in SeqFan. Sponaugle reported finite computations."
+      },
+      "reading": {
+        "en": {
+          "statement": "Is every term selected by Paulovic’s increasing composite rule a semiprime? In other words, whenever step $n$ is reached and a choice is made, must $a(n)=pq$ for primes $p,q$ that need not be distinct?",
+          "title": "Does Paulovic’s rule always select a semiprime?",
+          "value": "Decide the question for every term that is selected. A finite run with a term having at least three prime factors counted with multiplicity would settle it negatively."
+        },
+        "zh": {
+          "statement": "按保洛维奇的递增合数规则选出的每一项都是半素数吗？也就是说，每当第 $n$ 步选出了 $a(n)$，是否总有素数 $p,q$ 使 $a(n)=pq$，其中允许 $p=q$？",
+          "title": "保洛维奇的规则选出的合数一定是半素数吗",
+          "value": "判断所有被选出的项是否都符合条件。只要找到一段按规则产生的数列，其中一项按重数计至少有三个素因子，就能否定猜想。"
+        }
+      }
+    }
+  }
 }
